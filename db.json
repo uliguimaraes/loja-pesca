@@ -1,19 +1,80 @@
 {
-  "posts": [
+  "produtos": [
     {
       "id": 1,
-      "title": "json-server",
-      "author": "typicode"
-    }
-  ],
-  "comments": [
+      "nome": "Vara de Carbono 1,80m",
+      "descricao": "Vara leve e resistente em carbono, ideal para pesca de rio e represa. Ação média e ótima sensibilidade.",
+      "preco": 189.9,
+      "imagem": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600",
+      "estoque": 12,
+      "categoria": "Varas"
+    },
     {
-      "id": 1,
-      "body": "some comment",
-      "postId": 1
-    }
-  ],
-  "profile": {
-    "name": "typicode"
-  }
-}
+      "id": 2,
+      "nome": "Molinete 3000 Rolamentado",
+      "descricao": "Molinete com 5 rolamentos, drag suave e carretel de alumínio. Perfeito para pesca esportiva.",
+      "preco": 249.9,
+      "imagem": "https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=600",
+      "estoque": 8,
+      "categoria": "Molinetes"
+    },
+    {
+      "id": 3,
+      "nome": "Carretilha Perfil Baixo",
+      "descricao": "Carretilha de perfil baixo com freio magnético e recolhimento rápido. Ótima para black bass e tucunaré.",
+      "preco": 329.9,
+      "imagem": "https://images.unsplash.com/photo-1532015917343-0a5d6d5b7a3e?w=600",
+      "estoque": 2,
+      "categoria": "Carretilhas"
+    },
+    {
+      "id": 4,
+      "nome": "Isca Artificial Meia-Água",
+      "descricao": "Isca artificial com ação realista e anzóis triplos reforçados. Cores variadas.",
+      "preco": 34.9,
+      "imagem": "https://images.unsplash.com/photo-1504309092620-4d0ec726efa4?w=600",
+      "estoque": 0,
+      "categoria": "Iscas"
+    },
+    {
+      "id": 5,
+      "nome": "Kit 50 Anzóis Sortidos",
+      "descricao": "Kit com 50 anzóis de aço carbono em diversos tamanhos, acompanha estojo organizador.",
+      "preco": 29.9,
+      "imagem": "https://images.unsplash.com/photo-1498654200943-1088dd4438ae?w=600",
+      "estoque": 40,
+      "categoria": "Anzóis"
+    },
+    {
+      "id": 6,
+      "nome": "Linha Multifilamento 0,30mm",
+      "descricao": "Linha multifilamento de 300 metros, alta resistência à abrasão e baixa memória.",
+      "preco": 79.9,
+      "imagem": "https://images.unsplash.com/photo-1475483768296-6163e08872a1?w=600",
+      "estoque": 25,
+      "categoria": "Linhas"
+    },
+    {
+      "id": 7,
+      "nome": "Alicate Removedor de Anzol",
+      "descricao": "Alicate em aço inox com cabo emborrachado, corta linha e remove anzóis com segurança.",
+      "preco": 54.9,
+      "imagem": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600",
+      "estoque": 1,
+      "categoria": "Acessórios"
+    },
+    {
+      "id": 8,
+      "nome": "Caixa de Pesca 3 Gavetas",
+      "descricao": "Caixa organizadora com 3 gavetas e divisórias removíveis para iscas e acessórios.",
+      "preco": 119.9,
+      "imagem": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600",
+      "estoque": 15,
+      "categoria": "Acessórios"
+    },
+    {
+      "id": 9,
+      "nome": "Vara Telescópica 2,70m",
+      "descricao": "Vara telescópica compacta, fácil de transportar. Boa para pescarias de fim de semana.",
+      "preco": 139.9,
+      "imagem":
