@@ -1,16 +1,196 @@
-# React + Vite
+# Pesca Total
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web de uma loja de artigos para pesca, desenvolvida com React e Vite. O sistema permite consultar produtos, filtrar e ordenar o catálogo, visualizar detalhes, favoritar itens, montar um carrinho, finalizar pedidos e administrar o cadastro de produtos após o login.
 
-Currently, two official plugins are available:
+## Demonstração
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Front-end: **[adicione aqui o link do projeto publicado na Vercel]**
+- API: **[adicione aqui o link da API publicada no Render]**
+- Repositório: [github.com/uliguimaraes/loja-pesca](https://github.com/uliguimaraes/loja-pesca)
 
-## React Compiler
+> Antes da entrega, substitua os dois campos acima pelos endereços reais dos seus deploys.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Funcionalidades
 
-## Expanding the ESLint configuration
+- Listagem de produtos consumidos por uma API REST.
+- Busca por nome, filtro por categoria e ordenação por preço.
+- Paginação do catálogo.
+- Página de detalhes do produto.
+- Cadastro, edição e exclusão de produtos.
+- Confirmação antes da exclusão de um produto.
+- Login de administrador e proteção das rotas de cadastro e edição.
+- Favoritos persistidos no navegador.
+- Carrinho com aumento, diminuição, remoção e limpeza de itens.
+- Validação do estoque antes da finalização da compra.
+- Criação de pedido e atualização do estoque na API.
+- Página de confirmação do pedido.
+- Tema claro e escuro.
+- Tratamento de carregamento, erros de API, produto inexistente e rota 404.
+- Layout responsivo e recursos básicos de acessibilidade, como rótulos de formulário, foco visível, mensagens de erro e navegação por teclado.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tecnologias
+
+- React 19
+- Vite
+- React Router
+- Tailwind CSS
+- JSON Server
+- Render, para hospedagem da API
+- Vercel, para hospedagem do front-end
+
+## Estrutura principal
+
+```text
+public/img/          Imagens dos produtos
+src/components/      Componentes reutilizáveis da interface
+src/context/         Contextos de autenticação, carrinho, favoritos e tema
+src/hooks/           Hooks personalizados
+src/pages/           Páginas e rotas da aplicação
+src/services/        Comunicação com a API
+db.json              Dados da API JSON Server
+vercel.json          Rewrite para o React Router na Vercel
+```
+
+## Pré-requisitos
+
+- Node.js 18 ou superior.
+- npm.
+
+## Instalação
+
+Clone o repositório e instale as dependências:
+
+```bash
+git clone https://github.com/uliguimaraes/loja-pesca.git
+cd loja-pesca
+npm install
+```
+
+Crie o arquivo `.env` na raiz do projeto:
+
+```env
+VITE_API_URL=http://localhost:3001
+```
+
+O arquivo `.env` define o endereço da API que será usado pelo front-end. Em produção, ele deve receber a URL pública da API publicada no Render.
+
+## Execução local
+
+Abra dois terminais.
+
+No primeiro, inicie a API:
+
+```bash
+npm run server
+```
+
+A API ficará disponível em `http://localhost:3001`.
+
+No segundo, inicie o front-end:
+
+```bash
+npm run dev
+```
+
+Abra o endereço informado pelo Vite, normalmente `http://localhost:5173`.
+
+Para testar uma versão de produção do front-end:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Comandos disponíveis
+
+| Comando | Função |
+| --- | --- |
+| `npm run dev` | Inicia o front-end em modo de desenvolvimento. |
+| `npm run server` | Inicia o JSON Server local usando `db.json` na porta 3001. |
+| `npm run build` | Gera a versão de produção do front-end. |
+| `npm run preview` | Serve localmente a versão gerada em `dist/`. |
+| `npm run server:prod` | Inicia a API em produção usando a porta fornecida pelo ambiente. |
+
+## Acesso de teste
+
+O projeto possui um usuário de demonstração no arquivo `db.json`:
+
+```text
+E-mail: admin@pescatotal.com
+Senha: 123456
+```
+
+Esse acesso é somente para demonstração acadêmica. A autenticação atual consulta os dados do JSON Server e não deve ser utilizada como autenticação real em um sistema de produção.
+
+## API
+
+A API é baseada no JSON Server e possui os seguintes recursos principais:
+
+- `GET /produtos`
+- `GET /produtos/:id`
+- `POST /produtos`
+- `PUT /produtos/:id`
+- `PATCH /produtos/:id`
+- `DELETE /produtos/:id`
+- `GET /usuarios`
+- `POST /pedidos`
+- `GET /pedidos/:id`
+
+Os dados iniciais ficam em `db.json`. Durante o desenvolvimento, as imagens dos produtos são carregadas a partir da pasta `public/img` publicada no GitHub.
+
+## Deploy
+
+### API no Render
+
+Crie um serviço web apontando para o repositório e configure:
+
+- **Build command:** `npm install`
+- **Start command:** `npm run server:prod`
+- **Environment:** Node
+
+O script `server:prod` usa a variável `PORT` fornecida pelo Render e inicia o JSON Server aceitando conexões externas.
+
+Depois do deploy, teste a API acessando, por exemplo:
+
+```text
+https://SEU-SERVICO.onrender.com/produtos
+```
+
+### Front-end na Vercel
+
+Importe o repositório na Vercel e configure:
+
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
+- **Environment variable:** `VITE_API_URL=https://SEU-SERVICO.onrender.com`
+
+O arquivo `vercel.json` redireciona as rotas do React Router para `index.html`, permitindo abrir diretamente páginas como `/produto/1`, `/carrinho` e `/login`.
+
+## Uso de inteligência artificial
+
+A inteligência artificial foi utilizada como apoio, sem substituir a autoria e a validação do projeto.
+
+### Geração das imagens dos produtos
+
+Foi utilizado o Gemini para gerar as imagens dos produtos da API. Prompt utilizado:
+
+> Foto de produto de estúdio de uma vara de pesca de carbono 1,80m (duas partes), fundo limpo cinza-azulado suave, iluminação profissional, alta resolução, sem textos, rótulos ou marcas d'água, 1024x1024.
+
+As imagens foram adaptadas e organizadas na pasta `public/img` e associadas aos produtos no arquivo `db.json`.
+
+### Apoio técnico e deploy
+
+Foi utilizado o Claude para auxiliar na publicação da API no Render e do front-end na Vercel, além de revisar tecnicamente o enunciado do trabalho, identificar erros críticos de código e estrutura e sugerir boas práticas de organização.
+
+As sugestões foram analisadas, aplicadas quando adequadas e testadas no projeto. A validação final da aplicação, dos dados, das configurações e dos deploys foi realizada pelo autor.
+
+## Observações
+
+- O arquivo `.env` deve conter a URL correta da API em cada ambiente.
+- Não coloque chaves privadas ou senhas reais em arquivos versionados.
+- A senha presente em `db.json` é apenas um dado de teste acadêmico.
+- O projeto foi validado com `npm run build`.
+
+## Autor
+
+Ulisses Fernandes Guimarães
