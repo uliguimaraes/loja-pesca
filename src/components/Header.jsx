@@ -1,12 +1,12 @@
 import { NavLink } from 'react-router-dom'
-
+import useCarrinho from '../hooks/useCarrinho'
 const classeLink = ({ isActive }) =>
   `rounded px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
     isActive ? 'bg-sky-700 text-white' : 'text-sky-100 hover:bg-sky-800'
   }`
 
 export default function Header() {
-  const quantidadeCarrinho = 0 // será trocado pelo Context na etapa 6
+ const { totalItens: quantidadeCarrinho } = useCarrinho()
 
   return (
     <header className="bg-sky-900 shadow">

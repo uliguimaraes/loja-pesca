@@ -1,6 +1,7 @@
-import { useCallback } from 'react'
+import { useCallback, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import useFetch from '../hooks/useFetch'
+import useCarrinho from '../hooks/useCarrinho'
 import { buscarProduto } from '../services/produtosService'
 import Loading from '../components/Loading'
 import MensagemErro from '../components/MensagemErro'
@@ -21,8 +22,11 @@ export default function Detalhes() {
   const buscar = useCallback(() => buscarProduto(id), [id])
   const { dados: produto, carregando, erro, recarregar } = useFetch(buscar)
 
-  // Etapa 6: trocar por useCarrinho()
-  const quantidadeNoCarrinho = 0
+  // Hooks do carrinho: precisam ficar antes de qualquer return condicional
+  const { itens, adicionar } = useCarrinho()
+  const [aviso, setAviso] = useState('')
+  const noCarrinho = itens.find((i) => String(i.id) === String(id))
+  const quantidadeNoCarrinho = noCarrinho ? noCarrinho.quantidade : 0
 
   if (carregando) return <Loading texto="Carregando produto..." />
 
@@ -58,8 +62,8 @@ export default function Detalhes() {
   const desativado = esgotado || estoqueMaximo
 
   function handleAdicionar() {
-    // Etapa 6: adicionarAoCarrinho(produto)
-    console.log('Adicionar', produto.id)
+    const resultado = adicionar(produto)
+    setAviso(resultado.ok ? '' : resultado.mensagem)
   }
 
   return (
@@ -112,6 +116,12 @@ export default function Detalhes() {
         {estoqueMaximo && (
           <p role="alert" className="text-sm font-medium text-amber-700">
             Estoque máximo atingido
+          </p>
+        )}
+
+        {aviso && !estoqueMaximo && (
+          <p role="alert" className="text-sm font-medium text-amber-700">
+            {aviso}
           </p>
         )}
       </div>
