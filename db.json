@@ -1,15 +1,6 @@
 {
   "produtos": [
     {
-      "id": 1,
-      "nome": "Vara de Carbono 1,80m",
-      "descricao": "Vara leve e resistente em carbono, ideal para pesca de rio e represa. Ação média e ótima sensibilidade.",
-      "preco": 189.9,
-      "imagem": "https://placehold.co/600x450/0c4a6e/ffffff?text=Vara+de+Carbono",
-      "estoque": 12,
-      "categoria": "Varas"
-    },
-    {
       "id": 2,
       "nome": "Molinete 3000 Rolamentado",
       "descricao": "Molinete com 5 rolamentos, drag suave e carretel de alumínio. Perfeito para pesca esportiva.",
