@@ -1,12 +1,80 @@
-import { createContext, useState, useMemo } from 'react'
+import { createContext, useState, useMemo, useEffect } from 'react'
+import { buscarProduto } from '../services/produtosService'
 
 export const CarrinhoContext = createContext(null)
 
+const CHAVE = 'pesca-carrinho'
+
+function lerSalvo() {
+  try {
+    const bruto = localStorage.getItem(CHAVE)
+    const lista = bruto ? JSON.parse(bruto) : []
+    return Array.isArray(lista) ? lista : []
+  } catch {
+    return []
+  }
+}
+
+// Compara ids como texto: funciona com id numérico ou string
+const mesmoId = (a, b) => String(a) === String(b)
+
 export function CarrinhoProvider({ children }) {
   const [itens, setItens] = useState([])
+  const [carregado, setCarregado] = useState(false)
 
-  // Compara ids como texto: funciona com id numérico ou string
-  const mesmoId = (a, b) => String(a) === String(b)
+  // Ao abrir o site: lê só {id, quantidade} e revalida cada item na API
+  useEffect(() => {
+    let cancelado = false
+
+    async function restaurar() {
+      const salvos = lerSalvo()
+      const validos = []
+
+      for (const salvo of salvos) {
+        try {
+          const produto = await buscarProduto(salvo.id)
+          const quantidade = Math.min(Number(salvo.quantidade), produto.estoque)
+          if (quantidade >= 1) {
+            validos.push({
+              id: produto.id,
+              nome: produto.nome,
+              preco: produto.preco,
+              imagem: produto.imagem,
+              estoque: produto.estoque,
+              quantidade,
+            })
+          }
+        } catch {
+          // produto excluído (404) ou API fora do ar: o item não volta
+        }
+      }
+
+      if (!cancelado) {
+        setItens(validos)
+        setCarregado(true)
+      }
+    }
+
+    restaurar()
+    return () => {
+      cancelado = true
+    }
+  }, [])
+
+  // Sempre que o carrinho muda, salva apenas id e quantidade
+  useEffect(() => {
+    if (!carregado) return // evita apagar o salvo antes de restaurar
+    try {
+      localStorage.setItem(
+        CHAVE,
+        JSON.stringify(
+          itens.map((i) => ({ id: i.id, quantidade: i.quantidade })),
+        ),
+      )
+    } catch {
+      // armazenamento indisponível: segue sem persistir
+    }
+  }, [itens, carregado])
 
   function adicionar(produto) {
     if (produto.estoque <= 0) {
@@ -75,7 +143,7 @@ export function CarrinhoProvider({ children }) {
     setItens([])
   }
 
-  // Usado na etapa 8 (excluir produto) e 7 (editar produto)
+  // Usado ao editar produto: ajusta quantidade ao novo estoque
   function sincronizarProduto(produto) {
     setItens(
       itens
