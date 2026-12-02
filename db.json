@@ -1,11 +1,20 @@
 {
   "produtos": [
     {
+      "id": 1,
+      "nome": "Vara de Carbono 1,80m",
+      "descricao": "Vara leve e resistente em carbono, ideal para pesca de rio e represa. Ação média e ótima sensibilidade.",
+      "preco": 189.9,
+      "imagem": "http://localhost:3001/img/vara-carbono.jpg",
+      "estoque": 12,
+      "categoria": "Varas"
+    },
+    {
       "id": 2,
       "nome": "Molinete 3000 Rolamentado",
       "descricao": "Molinete com 5 rolamentos, drag suave e carretel de alumínio. Perfeito para pesca esportiva.",
       "preco": 249.9,
-      "imagem": "https://placehold.co/600x450/0c4a6e/ffffff?text=Molinete+3000",
+      "imagem": "http://localhost:3001/img/molinete.jpg",
       "estoque": 8,
       "categoria": "Molinetes"
     },
@@ -14,7 +23,7 @@
       "nome": "Carretilha Perfil Baixo",
       "descricao": "Carretilha de perfil baixo com freio magnético e recolhimento rápido. Ótima para black bass e tucunaré.",
       "preco": 329.9,
-      "imagem": "https://placehold.co/600x450/0c4a6e/ffffff?text=Carretilha",
+      "imagem": "http://localhost:3001/img/carretilha.jpg",
       "estoque": 2,
       "categoria": "Carretilhas"
     },
@@ -23,7 +32,7 @@
       "nome": "Isca Artificial Meia-Água",
       "descricao": "Isca artificial com ação realista e anzóis triplos reforçados. Cores variadas.",
       "preco": 34.9,
-      "imagem": "https://placehold.co/600x450/0c4a6e/ffffff?text=Isca+Artificial",
+      "imagem": "http://localhost:3001/img/isca.jpg",
       "estoque": 0,
       "categoria": "Iscas"
     },
@@ -32,7 +41,7 @@
       "nome": "Kit 50 Anzóis Sortidos",
       "descricao": "Kit com 50 anzóis de aço carbono em diversos tamanhos, acompanha estojo organizador.",
       "preco": 29.9,
-      "imagem": "https://placehold.co/600x450/0c4a6e/ffffff?text=Kit+de+Anzois",
+      "imagem": "http://localhost:3001/img/kit-anzois.jpg",
       "estoque": 40,
       "categoria": "Anzóis"
     },
@@ -41,7 +50,7 @@
       "nome": "Linha Multifilamento 0,30mm",
       "descricao": "Linha multifilamento de 300 metros, alta resistência à abrasão e baixa memória.",
       "preco": 79.9,
-      "imagem": "https://placehold.co/600x450/0c4a6e/ffffff?text=Linha+Multifilamento",
+      "imagem": "http://localhost:3001/img/linha.jpg",
       "estoque": 25,
       "categoria": "Linhas"
     },
@@ -50,7 +59,7 @@
       "nome": "Alicate Removedor de Anzol",
       "descricao": "Alicate em aço inox com cabo emborrachado, corta linha e remove anzóis com segurança.",
       "preco": 54.9,
-      "imagem": "https://placehold.co/600x450/0c4a6e/ffffff?text=Alicate",
+      "imagem": "http://localhost:3001/img/alicate.jpg",
       "estoque": 1,
       "categoria": "Acessórios"
     },
@@ -59,7 +68,7 @@
       "nome": "Caixa de Pesca 3 Gavetas",
       "descricao": "Caixa organizadora com 3 gavetas e divisórias removíveis para iscas e acessórios.",
       "preco": 119.9,
-      "imagem": "https://placehold.co/600x450/0c4a6e/ffffff?text=Caixa+de+Pesca",
+      "imagem": "http://localhost:3001/img/caixa-pesca.jpg",
       "estoque": 15,
       "categoria": "Acessórios"
     },
@@ -68,7 +77,7 @@
       "nome": "Vara Telescópica 2,70m",
       "descricao": "Vara telescópica compacta, fácil de transportar. Boa para pescarias de fim de semana.",
       "preco": 139.9,
-      "imagem": "https://placehold.co/600x450/0c4a6e/ffffff?text=Vara+Telescopica",
+      "imagem": "http://localhost:3001/img/vara-telescopica.jpg",
       "estoque": 9,
       "categoria": "Varas"
     },
@@ -77,7 +86,7 @@
       "nome": "Chapéu Árabe com Proteção UV",
       "descricao": "Chapéu com proteção UV50+ e protetor de nuca, ideal para longos dias no sol.",
       "preco": 44.9,
-      "imagem": "https://placehold.co/600x450/0c4a6e/ffffff?text=Chapeu+Arabe",
+      "imagem": "http://localhost:3001/img/chapeu.jpg",
       "estoque": 30,
       "categoria": "Vestuário"
     }
