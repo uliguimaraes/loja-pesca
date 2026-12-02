@@ -4,8 +4,8 @@ Aplicação web de uma loja de artigos para pesca, desenvolvida com React e Vite
 
 ## Demonstração
 
-- Front-end: **[adicione aqui o link do projeto publicado na Vercel]**
-- API: **[adicione aqui o link da API publicada no Render]**
+- Front-end: **https://loja-pesca.vercel.app/**
+- API: **https://loja-pesca.onrender.com**
 - Repositório: [github.com/uliguimaraes/loja-pesca](https://github.com/uliguimaraes/loja-pesca)
 
 > Antes da entrega, substitua os dois campos acima pelos endereços reais dos seus deploys.
