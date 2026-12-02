@@ -1,6 +1,68 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 body {
   color: #1e293b;
   background-color: #f8fafc;
+}
+
+/* Tema escuro: ajusta as cores base usadas no projeto */
+.dark body {
+  color: #e2e8f0;
+  background-color: #0f172a;
+}
+
+.dark .bg-white,
+.dark .bg-slate-50,
+.dark .bg-slate-100 {
+  background-color: #1e293b;
+}
+
+.dark .bg-red-50 {
+  background-color: #450a0a;
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700 {
+  color: #f1f5f9;
+}
+
+.dark .text-slate-600,
+.dark .text-slate-500 {
+  color: #94a3b8;
+}
+
+.dark .text-sky-800 {
+  color: #7dd3fc;
+}
+
+.dark .text-red-800,
+.dark .text-red-700 {
+  color: #fca5a5;
+}
+
+.dark .text-amber-700 {
+  color: #fcd34d;
+}
+
+.dark .text-green-800 {
+  color: #86efac;
+}
+
+.dark .border-slate-200,
+.dark .border-slate-300 {
+  border-color: #475569;
+}
+
+.dark .hover\:bg-slate-100:hover {
+  background-color: #334155;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #0f172a;
+  color: #f1f5f9;
 }
