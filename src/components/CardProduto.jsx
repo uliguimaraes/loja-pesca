@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import useFavoritos from '../hooks/useFavoritos'
 
 const IMAGEM_SUBSTITUTA =
   'data:image/svg+xml;utf8,' +
@@ -13,6 +14,9 @@ export default function CardProduto({ produto, onExcluir }) {
   const esgotado = produto.estoque === 0
   const estoqueBaixo = produto.estoque > 0 && produto.estoque <= 2
 
+  const { ehFavorito, alternar } = useFavoritos()
+  const favorito = ehFavorito(produto.id)
+
   return (
     <article className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-slate-800 shadow-sm transition hover:shadow-md">
       <div className="relative bg-slate-100">
@@ -25,6 +29,26 @@ export default function CardProduto({ produto, onExcluir }) {
           }}
           className="aspect-[4/3] w-full object-contain"
         />
+
+        <button
+          type="button"
+          onClick={() => alternar(produto.id)}
+          aria-pressed={favorito}
+          aria-label={
+            favorito
+              ? `Remover ${produto.nome} dos favoritos`
+              : `Adicionar ${produto.nome} aos favoritos`
+          }
+          className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-xl shadow hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+        >
+          <span
+            aria-hidden="true"
+            className={favorito ? 'text-red-600' : 'text-slate-400'}
+          >
+            {favorito ? '♥' : '♡'}
+          </span>
+        </button>
+
         {esgotado && (
           <span className="absolute left-2 top-2 rounded bg-red-700 px-2 py-1 text-xs font-bold uppercase text-white">
             Esgotado

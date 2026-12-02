@@ -5,6 +5,7 @@ import Detalhes from './pages/Detalhes'
 import Carrinho from './pages/Carrinho'
 import Cadastro from './pages/Cadastro'
 import Editar from './pages/Editar'
+import Favoritos from './pages/Favoritos'
 import NaoEncontrada from './pages/NaoEncontrada'
 
 export default function App() {
@@ -14,6 +15,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/produto/:id" element={<Detalhes />} />
         <Route path="/carrinho" element={<Carrinho />} />
+        <Route path="/favoritos" element={<Favoritos />} />
         <Route path="/cadastro" element={<Cadastro />} />
         <Route path="/editar/:id" element={<Editar />} />
         <Route path="*" element={<NaoEncontrada />} />
