@@ -5,8 +5,8 @@
       "nome": "Vara de Carbono 1,80m",
       "descricao": "Vara leve e resistente em carbono, ideal para pesca de rio e represa. Ação média e ótima sensibilidade.",
       "preco": 189.9,
-      "imagem": "http://localhost:3001/img/vara-carbono.jpg",
-      "estoque": 11,
+      "imagem": "https://raw.githubusercontent.com/uliguimaraes/loja-pesca/main/public/img/vara-carbono.jpg",
+      "estoque": 12,
       "categoria": "Varas"
     },
     {
@@ -14,7 +14,7 @@
       "nome": "Molinete 3000 Rolamentado",
       "descricao": "Molinete com 5 rolamentos, drag suave e carretel de alumínio. Perfeito para pesca esportiva.",
       "preco": 249.9,
-      "imagem": "http://localhost:3001/img/molinete.jpg",
+      "imagem": "https://raw.githubusercontent.com/uliguimaraes/loja-pesca/main/public/img/molinete.jpg",
       "estoque": 8,
       "categoria": "Molinetes"
     },
@@ -23,7 +23,7 @@
       "nome": "Carretilha Perfil Baixo",
       "descricao": "Carretilha de perfil baixo com freio magnético e recolhimento rápido. Ótima para black bass e tucunaré.",
       "preco": 329.9,
-      "imagem": "http://localhost:3001/img/carretilha.jpg",
+      "imagem": "https://raw.githubusercontent.com/uliguimaraes/loja-pesca/main/public/img/carretilha.jpg",
       "estoque": 2,
       "categoria": "Carretilhas"
     },
@@ -32,7 +32,7 @@
       "nome": "Isca Artificial Meia-Água",
       "descricao": "Isca artificial com ação realista e anzóis triplos reforçados. Cores variadas.",
       "preco": 34.9,
-      "imagem": "http://localhost:3001/img/isca.jpg",
+      "imagem": "https://raw.githubusercontent.com/uliguimaraes/loja-pesca/main/public/img/isca.jpg",
       "estoque": 0,
       "categoria": "Iscas"
     },
@@ -41,7 +41,7 @@
       "nome": "Kit 50 Anzóis Sortidos",
       "descricao": "Kit com 50 anzóis de aço carbono em diversos tamanhos, acompanha estojo organizador.",
       "preco": 29.9,
-      "imagem": "http://localhost:3001/img/kit-anzois.jpg",
+      "imagem": "https://raw.githubusercontent.com/uliguimaraes/loja-pesca/main/public/img/kit-anzois.jpg",
       "estoque": 40,
       "categoria": "Anzóis"
     },
@@ -50,7 +50,7 @@
       "nome": "Linha Multifilamento 0,30mm",
       "descricao": "Linha multifilamento de 300 metros, alta resistência à abrasão e baixa memória.",
       "preco": 79.9,
-      "imagem": "http://localhost:3001/img/linha.jpg",
+      "imagem": "https://raw.githubusercontent.com/uliguimaraes/loja-pesca/main/public/img/linha.jpg",
       "estoque": 25,
       "categoria": "Linhas"
     },
@@ -59,7 +59,7 @@
       "nome": "Alicate Removedor de Anzol",
       "descricao": "Alicate em aço inox com cabo emborrachado, corta linha e remove anzóis com segurança.",
       "preco": 54.9,
-      "imagem": "http://localhost:3001/img/alicate.jpg",
+      "imagem": "https://raw.githubusercontent.com/uliguimaraes/loja-pesca/main/public/img/alicate.jpg",
       "estoque": 1,
       "categoria": "Acessórios"
     },
@@ -68,7 +68,7 @@
       "nome": "Caixa de Pesca 3 Gavetas",
       "descricao": "Caixa organizadora com 3 gavetas e divisórias removíveis para iscas e acessórios.",
       "preco": 119.9,
-      "imagem": "http://localhost:3001/img/caixa-pesca.jpg",
+      "imagem": "https://raw.githubusercontent.com/uliguimaraes/loja-pesca/main/public/img/caixa-pesca.jpg",
       "estoque": 15,
       "categoria": "Acessórios"
     },
@@ -77,7 +77,7 @@
       "nome": "Vara Telescópica 2,70m",
       "descricao": "Vara telescópica compacta, fácil de transportar. Boa para pescarias de fim de semana.",
       "preco": 139.9,
-      "imagem": "http://localhost:3001/img/vara-telescopica.jpg",
+      "imagem": "https://raw.githubusercontent.com/uliguimaraes/loja-pesca/main/public/img/vara-telescopica.jpg",
       "estoque": 9,
       "categoria": "Varas"
     },
@@ -86,39 +86,12 @@
       "nome": "Chapéu Árabe com Proteção UV",
       "descricao": "Chapéu com proteção UV50+ e protetor de nuca, ideal para longos dias no sol.",
       "preco": 44.9,
-      "imagem": "http://localhost:3001/img/chapeu.jpg",
+      "imagem": "https://raw.githubusercontent.com/uliguimaraes/loja-pesca/main/public/img/chapeu.jpg",
       "estoque": 30,
       "categoria": "Vestuário"
     }
   ],
-  "pedidos": [
-    {
-      "data": "2026-12-02T04:39:17.330Z",
-      "total": 189.9,
-      "itens": [
-        {
-          "produtoId": 1,
-          "nome": "Vara de Carbono 1,80m",
-          "preco": 189.9,
-          "quantidade": 1
-        }
-      ],
-      "id": 1
-    },
-    {
-      "data": "2026-12-02T04:39:23.393Z",
-      "total": 189.9,
-      "itens": [
-        {
-          "produtoId": 1,
-          "nome": "Vara de Carbono 1,80m",
-          "preco": 189.9,
-          "quantidade": 1
-        }
-      ],
-      "id": 2
-    }
-  ],
+  "pedidos": [],
   "usuarios": [
     {
       "id": 1,
