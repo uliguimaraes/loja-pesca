@@ -1,53 +1,77 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import useFetch from '../hooks/useFetch'
 import useCarrinho from '../hooks/useCarrinho'
-import { listarProdutos, excluirProduto } from '../services/produtosService'
+import {
+  listarProdutos,
+  listarPagina,
+  excluirProduto,
+} from '../services/produtosService'
 import CardProduto from '../components/CardProduto'
 import Loading from '../components/Loading'
 import MensagemErro from '../components/MensagemErro'
 import ModalConfirmacao from '../components/ModalConfirmacao'
 
+const LIMITE = 8
+
 const classeControle =
   'mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-300'
 
+const classeBotaoPagina =
+  'rounded border border-slate-300 bg-white px-4 py-2 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:cursor-not-allowed disabled:opacity-40'
+
 export default function Home() {
-  const { dados, carregando, erro, recarregar } = useFetch(listarProdutos)
   const { remover } = useCarrinho()
 
-  const [produtos, setProdutos] = useState([])
-  const [paraExcluir, setParaExcluir] = useState(null)
-  const [excluindo, setExcluindo] = useState(false)
-  const [erroExclusao, setErroExclusao] = useState('')
-
+  // Filtros e página
+  const [buscaDigitada, setBuscaDigitada] = useState('')
   const [busca, setBusca] = useState('')
   const [categoria, setCategoria] = useState('')
   const [ordem, setOrdem] = useState('')
+  const [pagina, setPagina] = useState(1)
 
+  // Espera o usuário parar de digitar antes de consultar a API
   useEffect(() => {
-    if (dados) setProdutos(dados)
-  }, [dados])
+    const t = setTimeout(() => {
+      setBusca(buscaDigitada)
+      setPagina(1)
+    }, 400)
+    return () => clearTimeout(t)
+  }, [buscaDigitada])
 
-  // Categorias existentes, sem repetir, em ordem alfabética
+  // Lista de categorias (todas, independente da página)
+  const { dados: todos, recarregar: recarregarCategorias } =
+    useFetch(listarProdutos)
   const categorias = useMemo(
     () =>
-      [...new Set(produtos.map((p) => p.categoria).filter(Boolean))].sort(
+      [...new Set((todos ?? []).map((p) => p.categoria).filter(Boolean))].sort(
         (a, b) => a.localeCompare(b, 'pt-BR'),
       ),
-    [produtos],
+    [todos],
   )
 
-  // Aplica busca, filtro e ordenação sobre a lista
-  const visiveis = useMemo(() => {
-    const termo = busca.trim().toLowerCase()
-    let lista = produtos.filter((p) => {
-      const combinaNome = p.nome.toLowerCase().includes(termo)
-      const combinaCategoria = !categoria || p.categoria === categoria
-      return combinaNome && combinaCategoria
-    })
-    if (ordem === 'menor') lista = [...lista].sort((a, b) => a.preco - b.preco)
-    if (ordem === 'maior') lista = [...lista].sort((a, b) => b.preco - a.preco)
-    return lista
-  }, [produtos, busca, categoria, ordem])
+  // Página atual de produtos
+  const buscar = useCallback(
+    () => listarPagina({ pagina, limite: LIMITE, busca, categoria, ordem }),
+    [pagina, busca, categoria, ordem],
+  )
+  const { dados, carregando, erro, recarregar } = useFetch(buscar)
+
+  const produtos = dados?.itens ?? []
+  const total = dados?.total ?? 0
+  const totalPaginas = Math.max(1, Math.ceil(total / LIMITE))
+  const temFiltro = Boolean(busca || categoria || ordem)
+
+  // Se a última página ficou vazia (ex.: após excluir), volta uma
+  useEffect(() => {
+    if (!carregando && dados && dados.itens.length === 0 && pagina > 1) {
+      setPagina(pagina - 1)
+    }
+  }, [carregando, dados, pagina])
+
+  // Exclusão
+  const [paraExcluir, setParaExcluir] = useState(null)
+  const [excluindo, setExcluindo] = useState(false)
+  const [erroExclusao, setErroExclusao] = useState('')
 
   async function confirmarExclusao() {
     setExcluindo(true)
@@ -55,8 +79,9 @@ export default function Home() {
     try {
       await excluirProduto(paraExcluir.id)
       remover(paraExcluir.id)
-      setProdutos((atual) => atual.filter((p) => p.id !== paraExcluir.id))
       setParaExcluir(null)
+      recarregar()
+      recarregarCategorias()
     } catch {
       setErroExclusao('Não foi possível excluir o produto. Tente novamente.')
     } finally {
@@ -70,31 +95,99 @@ export default function Home() {
   }
 
   function limparFiltros() {
+    setBuscaDigitada('')
     setBusca('')
     setCategoria('')
     setOrdem('')
+    setPagina(1)
   }
 
-  if (carregando) return <Loading texto="Carregando produtos..." />
+  function mudarCategoria(valor) {
+    setCategoria(valor)
+    setPagina(1)
+  }
 
-  if (erro) {
+  function mudarOrdem(valor) {
+    setOrdem(valor)
+    setPagina(1)
+  }
+
+  function renderLista() {
+    if (carregando) return <Loading texto="Carregando produtos..." />
+
+    if (erro) {
+      return (
+        <MensagemErro
+          mensagem="Não foi possível carregar os produtos. Verifique se a API está no ar."
+          onTentarNovamente={recarregar}
+        />
+      )
+    }
+
+    if (produtos.length === 0) {
+      return (
+        <div className="py-12 text-center">
+          <p className="text-slate-600">
+            {temFiltro
+              ? 'Nenhum produto corresponde aos filtros.'
+              : 'Nenhum produto cadastrado ainda.'}
+          </p>
+          {temFiltro && (
+            <button
+              type="button"
+              onClick={limparFiltros}
+              className="mt-3 rounded border border-slate-300 px-4 py-2 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            >
+              Limpar filtros
+            </button>
+          )}
+        </div>
+      )
+    }
+
     return (
-      <MensagemErro
-        mensagem="Não foi possível carregar os produtos. Verifique se a API está no ar."
-        onTentarNovamente={recarregar}
-      />
+      <>
+        <p role="status" className="mb-3 text-sm text-slate-600">
+          {total} produto(s) encontrado(s)
+        </p>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {produtos.map((produto) => (
+            <CardProduto
+              key={produto.id}
+              produto={produto}
+              onExcluir={setParaExcluir}
+            />
+          ))}
+        </div>
+
+        <nav
+          aria-label="Paginação"
+          className="mt-6 flex flex-wrap items-center justify-center gap-3"
+        >
+          <button
+            type="button"
+            onClick={() => setPagina((p) => p - 1)}
+            disabled={pagina <= 1}
+            className={classeBotaoPagina}
+          >
+            ← Anterior
+          </button>
+          <span className="text-sm text-slate-700">
+            Página {pagina} de {totalPaginas}
+          </span>
+          <button
+            type="button"
+            onClick={() => setPagina((p) => p + 1)}
+            disabled={pagina >= totalPaginas}
+            className={classeBotaoPagina}
+          >
+            Próxima →
+          </button>
+        </nav>
+      </>
     )
   }
-
-  if (produtos.length === 0) {
-    return (
-      <p className="py-12 text-center text-slate-600">
-        Nenhum produto cadastrado ainda.
-      </p>
-    )
-  }
-
-  const temFiltro = busca || categoria || ordem
 
   return (
     <section>
@@ -112,8 +205,8 @@ export default function Home() {
           <input
             id="busca"
             type="search"
-            value={busca}
-            onChange={(e) => setBusca(e.target.value)}
+            value={buscaDigitada}
+            onChange={(e) => setBuscaDigitada(e.target.value)}
             placeholder="Ex.: vara, anzol, linha..."
             className={classeControle}
           />
@@ -126,7 +219,7 @@ export default function Home() {
           <select
             id="categoria"
             value={categoria}
-            onChange={(e) => setCategoria(e.target.value)}
+            onChange={(e) => mudarCategoria(e.target.value)}
             className={classeControle}
           >
             <option value="">Todas</option>
@@ -145,7 +238,7 @@ export default function Home() {
           <select
             id="ordem"
             value={ordem}
-            onChange={(e) => setOrdem(e.target.value)}
+            onChange={(e) => mudarOrdem(e.target.value)}
             className={classeControle}
           >
             <option value="">Padrão</option>
@@ -155,42 +248,13 @@ export default function Home() {
         </div>
       </form>
 
-      <p role="status" className="mb-3 text-sm text-slate-600">
-        {visiveis.length} produto(s) encontrado(s)
-      </p>
-
       {erroExclusao && !paraExcluir && (
         <p role="alert" className="mb-4 rounded bg-red-50 p-3 text-red-800">
           {erroExclusao}
         </p>
       )}
 
-      {visiveis.length === 0 ? (
-        <div className="py-12 text-center">
-          <p className="text-slate-600">
-            Nenhum produto corresponde aos filtros.
-          </p>
-          {temFiltro && (
-            <button
-              type="button"
-              onClick={limparFiltros}
-              className="mt-3 rounded border border-slate-300 px-4 py-2 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
-            >
-              Limpar filtros
-            </button>
-          )}
-        </div>
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {visiveis.map((produto) => (
-            <CardProduto
-              key={produto.id}
-              produto={produto}
-              onExcluir={setParaExcluir}
-            />
-          ))}
-        </div>
-      )}
+      {renderLista()}
 
       <ModalConfirmacao
         aberto={Boolean(paraExcluir)}
