@@ -77,4 +77,18 @@
       "nome": "Vara Telescópica 2,70m",
       "descricao": "Vara telescópica compacta, fácil de transportar. Boa para pescarias de fim de semana.",
       "preco": 139.9,
-      "imagem":
+      "imagem": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=600",
+      "estoque": 9,
+      "categoria": "Varas"
+    },
+    {
+      "id": 10,
+      "nome": "Chapéu Árabe com Proteção UV",
+      "descricao": "Chapéu com proteção UV50+ e protetor de nuca, ideal para longos dias no sol.",
+      "preco": 44.9,
+      "imagem": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600",
+      "estoque": 30,
+      "categoria": "Vestuário"
+    }
+  ]
+}
