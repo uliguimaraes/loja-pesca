@@ -22,6 +22,7 @@ export default function Header() {
           </NavLink>
           <NavLink to="/carrinho" className={classeLink}>
             Carrinho ({quantidadeCarrinho})
+            <span className="sr-only"> itens</span>
           </NavLink>
           <NavLink to="/cadastro" className={classeLink}>
             Novo produto
