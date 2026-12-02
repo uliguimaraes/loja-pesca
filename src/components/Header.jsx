@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import useCarrinho from '../hooks/useCarrinho'
+import useAuth from '../hooks/useAuth'
 
 const classeLink = ({ isActive }) =>
   `rounded px-3 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
@@ -8,6 +9,7 @@ const classeLink = ({ isActive }) =>
 
 export default function Header() {
   const { totalItens: quantidadeCarrinho } = useCarrinho()
+  const { usuario, sair } = useAuth()
 
   return (
     <header className="bg-sky-900 shadow">
@@ -17,7 +19,7 @@ export default function Header() {
       >
         <span className="text-lg font-bold text-white">🎣 Pesca Total</span>
 
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap items-center gap-1">
           <NavLink to="/" end className={classeLink}>
             Início
           </NavLink>
@@ -31,6 +33,25 @@ export default function Header() {
           <NavLink to="/cadastro" className={classeLink}>
             Novo produto
           </NavLink>
+
+          {usuario ? (
+            <>
+              <span className="px-3 py-2 text-sm text-sky-100">
+                Olá, {usuario.nome}
+              </span>
+              <button
+                type="button"
+                onClick={sair}
+                className="rounded border border-sky-300 px-3 py-2 text-sm font-medium text-sky-100 hover:bg-sky-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              >
+                Sair
+              </button>
+            </>
+          ) : (
+            <NavLink to="/login" className={classeLink}>
+              Entrar
+            </NavLink>
+          )}
         </div>
       </nav>
     </header>

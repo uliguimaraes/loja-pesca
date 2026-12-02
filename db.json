@@ -15,7 +15,7 @@
       "descricao": "Molinete com 5 rolamentos, drag suave e carretel de alumínio. Perfeito para pesca esportiva.",
       "preco": 249.9,
       "imagem": "http://localhost:3001/img/molinete.jpg",
-      "estoque": 7,
+      "estoque": 8,
       "categoria": "Molinetes"
     },
     {
@@ -93,23 +93,38 @@
   ],
   "pedidos": [
     {
-      "data": "2026-12-02T04:29:35.314Z",
-      "total": 439.8,
+      "data": "2026-12-02T04:39:17.330Z",
+      "total": 189.9,
       "itens": [
         {
           "produtoId": 1,
           "nome": "Vara de Carbono 1,80m",
           "preco": 189.9,
           "quantidade": 1
-        },
-        {
-          "produtoId": 2,
-          "nome": "Molinete 3000 Rolamentado",
-          "preco": 249.9,
-          "quantidade": 1
         }
       ],
       "id": 1
+    },
+    {
+      "data": "2026-12-02T04:39:23.393Z",
+      "total": 189.9,
+      "itens": [
+        {
+          "produtoId": 1,
+          "nome": "Vara de Carbono 1,80m",
+          "preco": 189.9,
+          "quantidade": 1
+        }
+      ],
+      "id": 2
+    }
+  ],
+  "usuarios": [
+    {
+      "id": 1,
+      "nome": "Administrador",
+      "email": "admin@pescatotal.com",
+      "senha": "123456"
     }
   ]
 }
