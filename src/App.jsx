@@ -6,6 +6,7 @@ import Carrinho from './pages/Carrinho'
 import Cadastro from './pages/Cadastro'
 import Editar from './pages/Editar'
 import Favoritos from './pages/Favoritos'
+import Confirmacao from './pages/Confirmacao'
 import NaoEncontrada from './pages/NaoEncontrada'
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
         <Route path="/favoritos" element={<Favoritos />} />
         <Route path="/cadastro" element={<Cadastro />} />
         <Route path="/editar/:id" element={<Editar />} />
+        <Route path="/confirmacao/:id" element={<Confirmacao />} />
         <Route path="*" element={<NaoEncontrada />} />
       </Route>
     </Routes>

@@ -1,6 +1,8 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import useCarrinho from '../hooks/useCarrinho'
+import { buscarProduto } from '../services/produtosService'
+import { criarPedido, reduzirEstoque } from '../services/pedidosService'
 
 const formatarPreco = (valor) =>
   Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -8,7 +10,10 @@ const formatarPreco = (valor) =>
 export default function Carrinho() {
   const { itens, totalGeral, aumentar, diminuir, remover, limpar } =
     useCarrinho()
+  const navigate = useNavigate()
   const [avisos, setAvisos] = useState({})
+  const [finalizando, setFinalizando] = useState(false)
+  const [erroCompra, setErroCompra] = useState('')
 
   function handleAumentar(id) {
     const resultado = aumentar(id)
@@ -21,6 +26,52 @@ export default function Carrinho() {
   function handleDiminuir(id) {
     diminuir(id)
     setAvisos((atual) => ({ ...atual, [id]: '' }))
+  }
+
+  async function finalizarCompra() {
+    setFinalizando(true)
+    setErroCompra('')
+    try {
+      // 1. Confere o estoque atual de cada item na API
+      const atuais = await Promise.all(itens.map((i) => buscarProduto(i.id)))
+      for (let n = 0; n < itens.length; n++) {
+        if (atuais[n].estoque < itens[n].quantidade) {
+          setErroCompra(
+            `Estoque insuficiente para "${itens[n].nome}": restam ${atuais[n].estoque} unidade(s).`,
+          )
+          setFinalizando(false)
+          return
+        }
+      }
+
+      // 2. Cria o pedido
+      const pedido = await criarPedido({
+        data: new Date().toISOString(),
+        total: totalGeral,
+        itens: itens.map((i) => ({
+          produtoId: i.id,
+          nome: i.nome,
+          preco: i.preco,
+          quantidade: i.quantidade,
+        })),
+      })
+
+      // 3. Reduz o estoque de cada produto
+      await Promise.all(
+        itens.map((i, n) =>
+          reduzirEstoque(i.id, atuais[n].estoque - i.quantidade),
+        ),
+      )
+
+      // 4. Limpa o carrinho e vai para a confirmação
+      limpar()
+      navigate(`/confirmacao/${pedido.id}`)
+    } catch {
+      setErroCompra(
+        'Não foi possível finalizar a compra. Verifique se a API está no ar e tente novamente.',
+      )
+      setFinalizando(false)
+    }
   }
 
   if (itens.length === 0) {
@@ -100,7 +151,10 @@ export default function Carrinho() {
             </div>
 
             {avisos[item.id] && (
-              <p role="alert" className="mt-2 text-sm font-medium text-amber-700">
+              <p
+                role="alert"
+                className="mt-2 text-sm font-medium text-amber-700"
+              >
                 {avisos[item.id]}
               </p>
             )}
@@ -108,17 +162,35 @@ export default function Carrinho() {
         ))}
       </ul>
 
+      {erroCompra && (
+        <p role="alert" className="mt-4 rounded bg-red-50 p-3 text-red-800">
+          {erroCompra}
+        </p>
+      )}
+
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-white p-4 shadow-sm">
         <p className="text-xl font-bold">
-          Total: <span className="text-sky-800">{formatarPreco(totalGeral)}</span>
+          Total:{' '}
+          <span className="text-sky-800">{formatarPreco(totalGeral)}</span>
         </p>
-        <button
-          type="button"
-          onClick={limpar}
-          className="rounded border border-red-300 px-4 py-2 text-red-700 hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
-        >
-          Limpar carrinho
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={limpar}
+            disabled={finalizando}
+            className="rounded border border-red-300 px-4 py-2 text-red-700 hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 disabled:opacity-50"
+          >
+            Limpar carrinho
+          </button>
+          <button
+            type="button"
+            onClick={finalizarCompra}
+            disabled={finalizando}
+            className="rounded bg-green-700 px-4 py-2 font-medium text-white hover:bg-green-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-400 disabled:cursor-not-allowed disabled:bg-slate-400"
+          >
+            {finalizando ? 'Finalizando...' : 'Finalizar compra'}
+          </button>
+        </div>
       </div>
     </section>
   )
