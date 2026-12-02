@@ -183,6 +183,68 @@ Foi utilizado o Claude para auxiliar na publicação da API no Render e do front
 
 As sugestões foram analisadas, aplicadas quando adequadas e testadas no projeto. A validação final da aplicação, dos dados, das configurações e dos deploys foi realizada pelo autor.
 
+## Capturas de tela
+
+As capturas abaixo seguem a ordem do fluxo solicitado no enunciado.
+
+### 1. Home com listagem e produto esgotado
+
+![Home com listagem, produto esgotado e estoque baixo](docs/screenshots/01-home-catalogo.png)
+
+### 2. Home em tela de celular
+
+![Home em viewport de celular](docs/screenshots/02-home-mobile.png)
+
+### 3. Detalhes de um produto
+
+![Detalhes de um produto](docs/screenshots/03-detalhes-produto.png)
+
+### 4. Cadastro preenchido corretamente
+
+![Formulário de cadastro preenchido](docs/screenshots/06-cadastro-preenchido.png)
+
+### 5. Cadastro com erros de validação
+
+![Mensagens de validação do cadastro](docs/screenshots/07-cadastro-erros.png)
+
+### 6. Edição de produto existente
+
+![Formulário de edição de produto](docs/screenshots/07-edicao-produto.png)
+
+### 7. Confirmação de exclusão
+
+![Modal de confirmação de exclusão](docs/screenshots/08-confirmacao-exclusao.png)
+
+### 8. Carrinho com itens
+
+![Carrinho com item e total da compra](docs/screenshots/09-carrinho.png)
+
+### 9. Carrinho com estoque máximo atingido
+
+![Mensagem de estoque máximo atingido](docs/screenshots/10-carrinho-estoque-maximo.png)
+
+### 10. Estado de erro da API
+
+![Mensagem exibida quando a API está indisponível](docs/screenshots/11-api-erro.png)
+
+### 11. Página 404
+
+![Página 404 para rota inexistente](docs/screenshots/12-rota-404.png)
+
+### 12. Login e cabeçalho com usuário logado
+
+![Tela de login](docs/screenshots/05-login.png)
+
+### Evidências adicionais
+
+![Compra finalizada](docs/screenshots/10-confirmacao-pedido.png)
+
+![Tema escuro](docs/screenshots/11-tema-escuro.png)
+
+![API publicada no Render](docs/screenshots/12-api-render.png)
+
+![Front-end publicado na Vercel](docs/screenshots/13-deploy-vercel.png)
+
 ## Observações
 
 - O arquivo `.env` deve conter a URL correta da API em cada ambiente.

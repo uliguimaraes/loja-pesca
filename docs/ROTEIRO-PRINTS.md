@@ -6,88 +6,88 @@ Use os prints abaixo como comprovação visual das funcionalidades. Faça as cap
 
 ### 01 — Página inicial e catálogo
 
-Arquivo: `docs/prints/01-home-catalogo.png`
+Arquivo: `docs/screenshots/01-home-catalogo.png`
 
 Mostrar a página inicial com o cabeçalho, cards de produtos, preços, categorias, botões de detalhes/editar/excluir e paginação.
 
 ### 02 — Busca, filtro e ordenação
 
-Arquivo: `docs/prints/02-filtros-catalogo.png`
+Arquivo: `docs/screenshots/02-filtros-catalogo.png`
 
 Preencher uma busca, selecionar uma categoria ou ordenar por menor preço. O resultado filtrado deve aparecer na mesma captura.
 
 ### 03 — Detalhes de um produto
 
-Arquivo: `docs/prints/03-detalhes-produto.png`
+Arquivo: `docs/screenshots/03-detalhes-produto.png`
 
 Abrir um produto e mostrar imagem, nome, descrição, preço, estoque e botão de adicionar ao carrinho.
 
 ### 04 — Favoritos
 
-Arquivo: `docs/prints/04-favoritos.png`
+Arquivo: `docs/screenshots/04-favoritos.png`
 
 Marcar um produto com o coração e abrir a área **Favoritos**, mostrando o item salvo.
 
 ### 05 — Login
 
-Arquivo: `docs/prints/05-login.png`
+Arquivo: `docs/screenshots/05-login.png`
 
 Mostrar a tela de login preenchida ou com o formulário visível. Para o teste, use `admin@pescatotal.com` e `123456`.
 
 ### 06 — Cadastro de produto
 
-Arquivo: `docs/prints/06-cadastro-produto.png`
+Arquivo: `docs/screenshots/06-cadastro-produto.png`
 
 Após entrar, abrir **Novo produto** e mostrar o formulário preenchido antes de salvar, ou o produto novo já aparecendo na Home depois do cadastro.
 
 ### 07 — Edição de produto
 
-Arquivo: `docs/prints/07-edicao-produto.png`
+Arquivo: `docs/screenshots/07-edicao-produto.png`
 
 Abrir **Editar** em um produto existente e mostrar o formulário com os dados carregados. Se possível, faça uma pequena alteração e capture o resultado na Home.
 
 ### 08 — Exclusão com confirmação
 
-Arquivo: `docs/prints/08-confirmacao-exclusao.png`
+Arquivo: `docs/screenshots/08-confirmacao-exclusao.png`
 
 Clicar em **Excluir** e capturar o modal de confirmação antes de confirmar. Não é necessário excluir um produto importante da base; use um produto de teste.
 
 ### 09 — Carrinho
 
-Arquivo: `docs/prints/09-carrinho.png`
+Arquivo: `docs/screenshots/09-carrinho.png`
 
 Adicionar um produto, abrir o carrinho e mostrar quantidade, preço unitário, subtotal, total e controles de aumentar, diminuir e remover.
 
 ### 10 — Compra finalizada
 
-Arquivo: `docs/prints/10-confirmacao-pedido.png`
+Arquivo: `docs/screenshots/10-confirmacao-pedido.png`
 
 Finalizar a compra e capturar a tela **Compra realizada com sucesso**, com número do pedido, itens e total.
 
 ### 11 — Tema escuro
 
-Arquivo: `docs/prints/11-tema-escuro.png`
+Arquivo: `docs/screenshots/11-tema-escuro.png`
 
 Clicar em **Escuro** e mostrar a mesma aplicação com o tema escuro ativo.
 
 ### 12 — Deploy da API
 
-Arquivo: `docs/prints/12-api-render.png`
+Arquivo: `docs/screenshots/12-api-render.png`
 
 Abrir no navegador o endpoint público da API, por exemplo `https://SEU-SERVICO.onrender.com/produtos`, mostrando a resposta JSON ou a confirmação de que a API está acessível.
 
 ### 13 — Deploy do front-end
 
-Arquivo: `docs/prints/13-deploy-vercel.png`
+Arquivo: `docs/screenshots/13-deploy-vercel.png`
 
 Abrir o endereço público da Vercel com a aplicação funcionando. A URL deve estar visível na barra do navegador.
 
 ## Prints extras, se o enunciado pedir tratamento de erros
 
-- `docs/prints/14-validacao-formulario.png`: enviar o cadastro vazio e mostrar as mensagens de validação.
-- `docs/prints/15-produto-esgotado.png`: abrir o produto com estoque zero e mostrar o estado de esgotado.
-- `docs/prints/16-rota-404.png`: abrir uma rota inexistente e mostrar a tela 404.
-- `docs/prints/17-api-indisponivel.png`: desligar a API local e mostrar a mensagem de erro com o botão para tentar novamente.
+- `docs/screenshots/14-validacao-formulario.png`: enviar o cadastro vazio e mostrar as mensagens de validação.
+- `docs/screenshots/15-produto-esgotado.png`: abrir o produto com estoque zero e mostrar o estado de esgotado.
+- `docs/screenshots/16-rota-404.png`: abrir uma rota inexistente e mostrar a tela 404.
+- `docs/screenshots/17-api-indisponivel.png`: desligar a API local e mostrar a mensagem de erro com o botão para tentar novamente.
 
 ## Ordem mais eficiente para capturar
 
@@ -111,26 +111,26 @@ Abrir o endereço público da Vercel com a aplicação funcionando. A URL deve e
 Execute na raiz do projeto:
 
 ```bash
-mkdir -p docs/prints
+mkdir -p docs/screenshots
 ```
 
 Depois de tirar cada captura, salve ou mova os arquivos com os nomes do roteiro. Exemplo:
 
 ```bash
-mv ~/Downloads/home.png docs/prints/01-home-catalogo.png
-mv ~/Downloads/filtros.png docs/prints/02-filtros-catalogo.png
+mv ~/Downloads/home.png docs/screenshots/01-home-catalogo.png
+mv ~/Downloads/filtros.png docs/screenshots/02-filtros-catalogo.png
 ```
 
 Para conferir os arquivos:
 
 ```bash
-find docs/prints -maxdepth 1 -type f | sort
+find docs/screenshots -maxdepth 1 -type f | sort
 ```
 
 Para versionar as capturas:
 
 ```bash
-git add README.md docs/prints
+git add README.md docs/screenshots
 git commit -m "docs: adiciona README e evidencias do projeto"
 git push origin main
 ```
@@ -139,20 +139,20 @@ git push origin main
 
 ## Como adicionar prints ao README
 
-Depois de colocar as imagens na pasta `docs/prints`, adicione uma seção como esta ao final do README:
+Depois de colocar as imagens na pasta `docs/screenshots`, adicione uma seção como esta ao final do README:
 
 ```md
 ## Evidências visuais
 
 ### Catálogo
 
-![Página inicial e catálogo](docs/prints/01-home-catalogo.png)
+![Página inicial e catálogo](docs/screenshots/01-home-catalogo.png)
 
 ### Carrinho e pedido
 
-![Carrinho](docs/prints/09-carrinho.png)
+![Carrinho](docs/screenshots/09-carrinho.png)
 
-![Confirmação do pedido](docs/prints/10-confirmacao-pedido.png)
+![Confirmação do pedido](docs/screenshots/10-confirmacao-pedido.png)
 ```
 
-Não é necessário colocar todos os prints no README se o professor pedir apenas os arquivos separados. Nesse caso, mantenha a pasta `docs/prints` no repositório e entregue o link ou o arquivo compactado conforme a orientação da disciplina.
+Não é necessário colocar todos os prints no README se o professor pedir apenas os arquivos separados. Nesse caso, mantenha a pasta `docs/screenshots` no repositório e entregue o link ou o arquivo compactado conforme a orientação da disciplina.
