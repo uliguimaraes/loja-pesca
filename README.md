@@ -8,7 +8,6 @@ Aplicação web de uma loja de artigos para pesca, desenvolvida com React e Vite
 - API: **https://loja-pesca.onrender.com**
 - Repositório: [github.com/uliguimaraes/loja-pesca](https://github.com/uliguimaraes/loja-pesca)
 
-> Antes da entrega, substitua os dois campos acima pelos endereços reais dos seus deploys.
 
 ## Funcionalidades
 
